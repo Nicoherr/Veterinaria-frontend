@@ -133,14 +133,36 @@
 <a name='L68'></a><a href='#L68'>68</a>
 <a name='L69'></a><a href='#L69'>69</a>
 <a name='L70'></a><a href='#L70'>70</a>
-<a name='L71'></a><a href='#L71'>71</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L71'></a><a href='#L71'>71</a>
+<a name='L72'></a><a href='#L72'>72</a>
+<a name='L73'></a><a href='#L73'>73</a>
+<a name='L74'></a><a href='#L74'>74</a>
+<a name='L75'></a><a href='#L75'>75</a>
+<a name='L76'></a><a href='#L76'>76</a>
+<a name='L77'></a><a href='#L77'>77</a>
+<a name='L78'></a><a href='#L78'>78</a>
+<a name='L79'></a><a href='#L79'>79</a>
+<a name='L80'></a><a href='#L80'>80</a>
+<a name='L81'></a><a href='#L81'>81</a>
+<a name='L82'></a><a href='#L82'>82</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">13x</span>
+<span class="cline-any cline-yes">14x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">13x</span>
+<span class="cline-any cline-yes">14x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -204,16 +226,22 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 &nbsp;
 export default function Navbar({ darkMode, toggleDarkMode, isLoggedIn, logout }) {
   const { totalItems } = useCart();
 &nbsp;
   return (
-    &lt;nav className={`navbar navbar-expand-lg ${darkMode ? 'navbar-dark bg-dark' : 'navbar-light bg-light'} px-3 border-bottom`}&gt;
+    &lt;nav className={`navbar navbar-expand-lg navbar-vetsm ${darkMode ? 'navbar-dark' : 'navbar-light'} px-3`}&gt;
       &lt;div className="container-fluid"&gt;
-        &lt;Link className="navbar-brand fw-bold" to="/"&gt;VetSM&lt;/Link&gt;
+        &lt;Link className="navbar-brand fw-bold" to="/" aria-label="VetSM, inicio"&gt;
+          &lt;span className="brand-mark" aria-hidden="true"&gt;🐾&lt;/span&gt;
+          &lt;span&gt;
+            VetSM
+            &lt;span className="brand-caption"&gt;Clínica veterinaria&lt;/span&gt;
+          &lt;/span&gt;
+        &lt;/Link&gt;
 &nbsp;
         &lt;button
           className="navbar-toggler"
@@ -229,23 +257,23 @@ export default function Navbar({ darkMode, toggleDarkMode, isLoggedIn, logout })
 &nbsp;
         &lt;div className="collapse navbar-collapse" id="navbarNav"&gt;
           &lt;ul className="navbar-nav me-auto"&gt;
-            &lt;li className="nav-item"&gt;&lt;Link className="nav-link" to="/"&gt;Inicio&lt;/Link&gt;&lt;/li&gt;
-            &lt;li className="nav-item"&gt;&lt;Link className="nav-link" to="/servicios"&gt;Servicios&lt;/Link&gt;&lt;/li&gt;
-            &lt;li className="nav-item"&gt;&lt;Link className="nav-link" to="/contacto"&gt;Contacto&lt;/Link&gt;&lt;/li&gt;
+            &lt;li className="nav-item"&gt;&lt;NavLink className="nav-link" to="/" end&gt;Inicio&lt;/NavLink&gt;&lt;/li&gt;
+            &lt;li className="nav-item"&gt;&lt;NavLink className="nav-link" to="/servicios"&gt;Servicios&lt;/NavLink&gt;&lt;/li&gt;
+            &lt;li className="nav-item"&gt;&lt;NavLink className="nav-link" to="/contacto"&gt;Contacto&lt;/NavLink&gt;&lt;/li&gt;
             {isLoggedIn &amp;&amp; (
               &lt;&gt;
-                &lt;li className="nav-item"&gt;&lt;Link className="nav-link" to="/mascotas"&gt;Mis Mascotas&lt;/Link&gt;&lt;/li&gt;
-                &lt;li className="nav-item"&gt;&lt;Link className="nav-link" to="/citas"&gt;Citas&lt;/Link&gt;&lt;/li&gt;
-                &lt;li className="nav-item"&gt;&lt;Link className="nav-link" to="/perfil"&gt;Mi Perfil&lt;/Link&gt;&lt;/li&gt;
+                &lt;li className="nav-item"&gt;&lt;NavLink className="nav-link" to="/mascotas"&gt;Mis Mascotas&lt;/NavLink&gt;&lt;/li&gt;
+                &lt;li className="nav-item"&gt;&lt;NavLink className="nav-link" to="/citas"&gt;Citas&lt;/NavLink&gt;&lt;/li&gt;
+                &lt;li className="nav-item"&gt;&lt;NavLink className="nav-link" to="/perfil"&gt;Mi Perfil&lt;/NavLink&gt;&lt;/li&gt;
               &lt;/&gt;
             )}
           &lt;/ul&gt;
 &nbsp;
-          &lt;div className="d-flex align-items-center gap-2"&gt;
+          &lt;div className="d-flex align-items-center gap-2 navbar-actions"&gt;
             &lt;Link to="/carrito" className="btn btn-outline-primary position-relative"&gt;
-              🛒 Carrito
+              &lt;span aria-hidden="true"&gt;🛒&lt;/span&gt; Carrito
               {totalItems &gt; 0 &amp;&amp; (
-                &lt;span className="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"&gt;
+                &lt;span className="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" aria-label={`${totalItems} productos`}&gt;
                   {totalItems}
                 &lt;/span&gt;
               )}
@@ -256,16 +284,21 @@ export default function Navbar({ darkMode, toggleDarkMode, isLoggedIn, logout })
               type="button"
               aria-label="Cambiar tema"
             &gt;
-              {darkMode ? '☀️ Claro' : '🌙 Oscuro'}
+              {darkMode ? '☀️ Tema claro' : '🌙 Tema oscuro'}
             &lt;/button&gt;
             {isLoggedIn ? (
-              &lt;button className="btn btn-danger" onClick={logout} type="button"&gt;
+              &lt;button className="btn btn-outline-secondary" onClick={logout} type="button"&gt;
                 Cerrar Sesión
               &lt;/button&gt;
             ) : (
-              &lt;Link className="btn btn-primary" to="/login"&gt;
-                Iniciar Sesión
-              &lt;/Link&gt;
+              &lt;&gt;
+                &lt;Link className="btn btn-outline-primary" to="/registro"&gt;
+                  Crear cuenta
+                &lt;/Link&gt;
+                &lt;Link className="btn btn-primary" to="/login"&gt;
+                  Iniciar Sesión
+                &lt;/Link&gt;
+              &lt;/&gt;
             )}
           &lt;/div&gt;
         &lt;/div&gt;
@@ -280,7 +313,7 @@ export default function Navbar({ darkMode, toggleDarkMode, isLoggedIn, logout })
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-10-27T17:37:36.617Z
+                at 2026-12-15T02:58:27.234Z
             </div>
         <script src="../../prettify.js"></script>
         <script>

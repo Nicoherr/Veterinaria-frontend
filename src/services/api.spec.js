@@ -64,4 +64,43 @@ describe('apiFetch', () => {
     expect(localStorage.getItem('token')).toBeNull();
     window.location.hash = '';
   });
+
+  it('conserva el Content-Type cuando ya fue configurado por el componente', async () => {
+    spyOn(window, 'fetch').and.returnValue(Promise.resolve({
+      ok: true,
+      status: 200,
+      text: () => Promise.resolve('{"ok":true}'),
+    }));
+
+    await apiFetch('/mascotas', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/custom+json' },
+      body: '{"nombre":"Luna"}',
+    });
+
+    const [, options] = window.fetch.calls.mostRecent().args;
+    expect(options.headers.get('Content-Type')).toBe('application/custom+json');
+  });
+
+  it('mantiene una respuesta de texto cuando no contiene JSON', async () => {
+    spyOn(window, 'fetch').and.returnValue(Promise.resolve({
+      ok: true,
+      status: 200,
+      text: () => Promise.resolve('Respuesta plana'),
+    }));
+
+    const data = await apiFetch('/estado');
+    expect(data).toBe('Respuesta plana');
+  });
+
+  it('informa una respuesta HTTP 204 sin contenido', async () => {
+    spyOn(window, 'fetch').and.returnValue(Promise.resolve({
+      ok: true,
+      status: 204,
+      text: () => Promise.resolve('no debe ser leído'),
+    }));
+
+    const data = await apiFetch('/mascotas/7', { method: 'DELETE' });
+    expect(data).toBeNull();
+  });
 });

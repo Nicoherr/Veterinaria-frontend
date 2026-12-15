@@ -1,6 +1,6 @@
 # Informe de cobertura de testing — VetSM
 
-**Fecha de ejecución/revisión:** 6 de diciembre de 2026  
+**Fecha de ejecución/revisión:** 14 de diciembre de 2026
 **Frontend:** [Nicoherr/Veterinaria-frontend](https://github.com/Nicoherr/Veterinaria-frontend)  
 **Backend asociado:** [Nicoherr/Veterinaria-backend](https://github.com/Nicoherr/Veterinaria-backend)
 
@@ -8,7 +8,7 @@
 
 | Componente | Evidencia disponible | Resultado |
 |---|---|---|
-| Frontend | Suite ejecutada localmente con Karma, Jasmine, Chrome Headless e Istanbul | **42/42 pruebas exitosas** |
+| Frontend | Suite ejecutada localmente con Karma, Jasmine, Chrome Headless e Istanbul | **62/62 pruebas exitosas** |
 | Backend | Revisión de las pruebas y configuración de CI en `main` (`6901f28ac6d4034d66f1cfd8c5c85cd930f0eba4`) | **11 métodos de prueba identificados; porcentaje de cobertura no disponible** |
 
 El enlace proporcionado inicialmente apunta al frontend. El README del proyecto identifica como backend asociado el repositorio `Veterinaria-backend`, que es el utilizado para esta revisión.
@@ -31,12 +31,12 @@ npm run test:coverage
 
 | Métrica | Cubierto | Total | Cobertura |
 |---|---:|---:|---:|
-| Sentencias | 780 | 870 | **89.65 %** |
-| Líneas | 735 | 800 | **91.87 %** |
-| Funciones | 189 | 216 | **87.50 %** |
-| Ramas | 353 | 563 | **62.69 %** |
+| Sentencias | 983 | 1032 | **95.25 %** |
+| Líneas | 923 | 955 | **96.64 %** |
+| Funciones | 258 | 271 | **95.20 %** |
+| Ramas | 417 | 583 | **71.52 %** |
 
-La configuración de Karma exige globalmente al menos 60 % en sentencias, líneas y funciones, y 40 % en ramas. El resultado ejecutado supera los cuatro umbrales. Karma genera el informe HTML en `coverage/`.
+La configuración de Karma exige globalmente al menos 75 % en sentencias, 75 % en líneas, 70 % en funciones y 55 % en ramas. El resultado ejecutado supera los cuatro umbrales. Karma genera el informe HTML en `coverage/`.
 
 ### Áreas cubiertas por las pruebas existentes
 

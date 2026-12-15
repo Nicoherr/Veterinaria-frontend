@@ -5,12 +5,14 @@ module.exports = function (config) {
 
     // Archivos de prueba a cargar
     files: [
+      { pattern: 'src/test/setup.js', watched: false },
       { pattern: 'src/**/*.spec.jsx', watched: false },
       { pattern: 'src/**/*.spec.js', watched: false }
     ],
 
     // Preprocesadores: Pasa los archivos especificados por Webpack
     preprocessors: {
+      'src/test/setup.js': ['webpack'],
       'src/**/*.spec.jsx': ['webpack'],
       'src/**/*.spec.js': ['webpack']
     },
@@ -55,10 +57,10 @@ module.exports = function (config) {
       ],
       check: {
         global: {
-          statements: 60,
-          lines: 60,
-          functions: 60,
-          branches: 40
+          statements: 75,
+          lines: 75,
+          functions: 70,
+          branches: 55
         }
       }
     },

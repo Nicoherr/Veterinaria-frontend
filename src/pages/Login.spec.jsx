@@ -9,6 +9,24 @@ describe('Login', () => {
     localStorage.clear();
   });
 
+  it('no envía credenciales incompletas y muestra ambos errores', () => {
+    const fetchSpy = spyOn(window, 'fetch');
+
+    render(
+      <MemoryRouter initialEntries={['/login']}>
+        <AuthProvider>
+          <Login />
+        </AuthProvider>
+      </MemoryRouter>
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: 'Ingresar' }));
+
+    expect(screen.getByText('El email es requerido')).toBeTruthy();
+    expect(screen.getByText('La contraseña es requerida')).toBeTruthy();
+    expect(fetchSpy).not.toHaveBeenCalled();
+  });
+
   it('guarda la sesión y navega al panel con la respuesta real del backend', async () => {
     spyOn(window, 'fetch').and.returnValue(Promise.resolve({
       ok: true,

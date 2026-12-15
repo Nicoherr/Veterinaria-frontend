@@ -45,4 +45,35 @@ describe('Pruebas del Custom Hook useAuth', () => {
 
     expect(result.current.darkMode).toBe(true);
   });
+
+  it('debe cerrar sesión y borrar los datos almacenados', () => {
+    localStorage.setItem('token', 'token-test');
+    localStorage.setItem('usuario', JSON.stringify({ email: 'tutor@vetsm.cl' }));
+
+    const { result } = renderHook(() => useAuth(), {
+      wrapper: AuthProvider,
+    });
+
+    act(() => {
+      result.current.logout();
+    });
+
+    expect(result.current.isLoggedIn).toBe(false);
+    expect(result.current.user).toBeNull();
+    expect(localStorage.getItem('token')).toBeNull();
+    expect(localStorage.getItem('usuario')).toBeNull();
+  });
+
+  it('debe rechazar datos de usuario almacenados inválidos', () => {
+    localStorage.setItem('token', 'token-test');
+    localStorage.setItem('usuario', '{dato-invalido');
+
+    const { result } = renderHook(() => useAuth(), {
+      wrapper: AuthProvider,
+    });
+
+    expect(result.current.isLoggedIn).toBe(false);
+    expect(result.current.user).toBeNull();
+    expect(localStorage.getItem('token')).toBeNull();
+  });
 });

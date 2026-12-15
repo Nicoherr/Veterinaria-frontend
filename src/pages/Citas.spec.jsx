@@ -14,6 +14,67 @@ describe('Citas', () => {
     localStorage.clear();
   });
 
+  it('muestra el estado vacío y elimina una cita', async () => {
+    const fetchSpy = spyOn(window, 'fetch').and.callFake((url, options = {}) => {
+      if (options.method === 'DELETE' && url.endsWith('/citas/12')) {
+        return Promise.resolve(jsonResponse(204, null));
+      }
+      if (url.endsWith('/mascotas')) {
+        return Promise.resolve(jsonResponse(200, [{ id: 7, nombre: 'Luna' }]));
+      }
+      if (url.endsWith('/citas')) {
+        return Promise.resolve(jsonResponse(200, [{
+          id: 12,
+          fecha: '2030-01-15',
+          hora: '10:30',
+          motivo: 'Control',
+          mascota: { nombre: 'Luna' },
+        }]));
+      }
+      return Promise.resolve(jsonResponse(200, []));
+    });
+
+    render(
+      <MemoryRouter>
+        <Citas />
+      </MemoryRouter>
+    );
+
+    expect(await screen.findByText('Control')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Eliminar' }));
+
+    await waitFor(() => {
+      expect(fetchSpy.calls.allArgs().some(([, options]) =>
+        options?.method === 'DELETE')).toBe(true);
+    });
+  });
+
+  it('muestra errores al cargar citas y mascotas', async () => {
+    spyOn(window, 'fetch').and.callFake((url) => {
+      if (url.endsWith('/mascotas')) {
+        return Promise.resolve({
+          ok: false,
+          status: 500,
+          text: () => Promise.resolve('{"message":"Mascotas no disponibles"}'),
+        });
+      }
+      return Promise.resolve({
+        ok: false,
+        status: 500,
+        text: () => Promise.resolve('{"message":"Citas no disponibles"}'),
+      });
+    });
+
+    render(
+      <MemoryRouter>
+        <Citas />
+      </MemoryRouter>
+    );
+
+    expect(await screen.findByText('Citas no disponibles')).toBeTruthy();
+    expect(await screen.findByText('Mascotas no disponibles')).toBeTruthy();
+  });
+
   it('envía el id de una mascota propia con el formato esperado por la API', async () => {
     const fetchSpy = spyOn(window, 'fetch').and.callFake((url, options = {}) => {
       if (options.method === 'POST' && url.endsWith('/citas')) {

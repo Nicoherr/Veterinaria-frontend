@@ -39,4 +39,23 @@ describe('FichaClinica', () => {
     expect(fetchSpy.calls.mostRecent().args[0]).toMatch(/\/mascotas\/7$/);
     expect(screen.getByText(/todavía no dispone de registros/)).toBeTruthy();
   });
+
+  it('muestra el error cuando la ficha no puede cargarse', async () => {
+    spyOn(window, 'fetch').and.returnValue(Promise.resolve({
+      ok: false,
+      status: 404,
+      text: () => Promise.resolve('{"message":"Mascota no encontrada"}'),
+    }));
+
+    render(
+      <MemoryRouter initialEntries={['/mascotas/999/ficha']}>
+        <Routes>
+          <Route path="/mascotas/:id/ficha" element={<FichaClinica />} />
+        </Routes>
+      </MemoryRouter>
+    );
+
+    const alert = await screen.findByRole('alert');
+    expect(alert.textContent).toContain('Mascota no encontrada');
+  });
 });
